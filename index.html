@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Feedback Form</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+.container{
+    width:500px;
+    margin:30px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+    color:#333;
+}
+
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:15px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    box-sizing:border-box;
+}
+
+textarea{
+    height:120px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    background:#007BFF;
+    color:#fff;
+    padding:12px;
+    border:none;
+    margin-top:20px;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+
+<script>
+function showField(){
+
+    var type=document.getElementById("feedback_for").value;
+
+    document.getElementById("trainerDiv").style.display="none";
+    document.getElementById("salesDiv").style.display="none";
+    document.getElementById("hrDiv").style.display="none";
+
+    document.getElementById("trainer_name").required=false;
+    document.getElementById("counselor_name").required=false;
+    document.getElementById("hr_name").required=false;
+
+    if(type=="Trainer"){
+        document.getElementById("trainerDiv").style.display="block";
+        document.getElementById("trainer_name").required=true;
+    }
+
+    if(type=="Sales"){
+        document.getElementById("salesDiv").style.display="block";
+        document.getElementById("counselor_name").required=true;
+    }
+
+    if(type=="HR"){
+        document.getElementById("hrDiv").style.display="block";
+        document.getElementById("hr_name").required=true;
+    }
+
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Feedback Form</h2>
+
+<form action="submit.php" method="post">
+
+<label>Student Name</label>
+<input type="text" name="student_name" required>
+
+<label>Course</label>
+<input type="text" name="course" required>
+
+<label>Email ID</label>
+<input type="email" name="email" required>
+
+<label>Contact No</label>
+<input type="text" name="contact" maxlength="10" pattern="[0-9]{10}" required>
+
+<label>Feedback For</label>
+
+<select name="feedback_for" id="feedback_for" onchange="showField()" required>
+
+<option value="">Select</option>
+<option value="Management">Management</option>
+<option value="Trainer">Trainer</option>
+<option value="Sales">Sales</option>
+<option value="HR">HR</option>
+
+</select>
+
+<div id="trainerDiv" class="hidden">
+<label>Trainer Name</label>
+<input type="text" name="trainer_name" id="trainer_name">
+</div>
+
+<div id="salesDiv" class="hidden">
+<label>Counselor Name</label>
+<input type="text" name="counselor_name" id="counselor_name">
+</div>
+
+<div id="hrDiv" class="hidden">
+<label>HR Name</label>
+<input type="text" name="hr_name" id="hr_name">
+</div>
+
+<label>Feedback</label>
+<textarea name="feedback" required></textarea>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
